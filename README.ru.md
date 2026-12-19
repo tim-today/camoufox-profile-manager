@@ -14,7 +14,7 @@ Self-hosted менеджер профилей антидетект-браузе�
 фингерпринт от запуска к запуску вместе со своими куками, хранилищем и историей,
 так что аккаунт, открытый с него в январе, в июне выглядит с того же компьютера.
 
-> **Настольная версия:** [скачать последний стабильный релиз](https://github.com/polyackiy/camoufox-profile-manager/releases/latest), раздел **Assets**. CI собирает macOS Apple Silicon и Intel, Windows x64 и
+> **Настольная версия:** [скачать последний стабильный релиз](https://github.com/tim-today/camoufox-profile-manager/releases/latest), раздел **Assets**. CI собирает macOS Apple Silicon и Intel, Windows x64 и
 > Ubuntu/Debian x64. Релизы остаются без подписи; получать сертификаты и проходить
 > нотариализацию macOS не планируем. Они не являются условиями выпуска.
 > Возможны предупреждения системы.
@@ -96,7 +96,7 @@ Self-hosted менеджер профилей антидетект-браузе�
 
 ### Готовое приложение — рекомендуется
 
-1. Откройте [Releases](https://github.com/polyackiy/camoufox-profile-manager/releases)
+1. Откройте [Releases](https://github.com/tim-today/camoufox-profile-manager/releases)
    и выберите установщик в **Assets**:
 
    | Компьютер | Файл |

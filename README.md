@@ -13,7 +13,7 @@ Each profile is **one long-lived machine**. It keeps the same fingerprint every
 session, along with its own cookies, storage and history, so an account opened
 from it in January still looks like the same computer in June.
 
-> **Desktop release:** [download the latest stable release](https://github.com/polyackiy/camoufox-profile-manager/releases/latest) from **Assets**. macOS
+> **Desktop release:** [download the latest stable release](https://github.com/tim-today/camoufox-profile-manager/releases/latest) from **Assets**. macOS
 > Apple Silicon and Intel, Windows x64, and Ubuntu/Debian x64 builds are produced
 > by CI. Releases remain unsigned; certificates and macOS notarization are not planned
 > and are not release requirements. OS security warnings can appear.
@@ -118,7 +118,7 @@ of plausible parts.
 
 ### Desktop app — recommended
 
-1. Open [Releases](https://github.com/polyackiy/camoufox-profile-manager/releases)
+1. Open [Releases](https://github.com/tim-today/camoufox-profile-manager/releases)
    and choose the installer in **Assets** for your computer:
 
    | Computer | Download |

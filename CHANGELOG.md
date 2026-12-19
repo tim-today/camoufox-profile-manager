@@ -6,6 +6,14 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.7.3] - 2026-12-19
+
+### Fixed
+
+- The tim-today fork can use an existing Camoufox installation from first-run
+  setup or Settings. Select the executable or macOS app bundle to avoid a
+  second browser download.
+
 ## [0.7.2] - 2026-12-16
 
 ### Added

@@ -1,12 +1,10 @@
 # Releasing
 
-A `v*` tag triggers `.github/workflows/release.yml`. It builds the web UI into
-Python wheel/sdist packages and calls the reusable `desktop.yml` workflow with
-the tag. Desktop jobs build native macOS ARM/Intel, Windows x64 and Linux x64
-installers and attach them to the same draft GitHub Release. A maintainer
-publishes it only after all jobs and the asset/checksum audit pass. No manual second workflow
-is needed. The Actions **Desktop builds** manual dispatch remains available; an
-optional `release_tag` checks out that tag and attaches its installers.
+In the tim-today fork, push an annotated `vX.Y.Z` or `vX.Y.Z-rc.N` tag
+matching the package versions. The tag message becomes the release notes.
+GitHub Actions builds the four desktop targets and Python packages, verifies
+all seven files and SHA-256 sidecars, then publishes one GitHub Release.
+Release candidates leave Latest unchanged. Branch pushes do not publish.
 
 ## Release policy
 
@@ -82,13 +80,8 @@ test checks the installed library for the required sequencer API as well.
    revision and wrapper/browser pair with the acceptance record; see
    [scope and reproducible protocol trials](proxy-support.md#installed-package-acceptance).
    These disposable package trials do not replace the physical-system checks above.
-7. Only after release approval, create and push an annotated `v<version>` tag.
-   Watch **Release** and all four **Desktop builds** jobs finish. Check every
-   expected asset is present and its checksum matches before publishing the draft.
-   Mark `-rc` tags as prereleases and leave the previous stable release as Latest.
-   Jobs upload independently, so a failed build leaves the draft unpublished.
-   The release candidate is a public testing preview: unresolved stable acceptance
-   work must be named in its release notes and tracked in the release milestone.
+7. Push the annotated version tag when ready to publish. Monitor **Release**
+   and retry failed jobs if needed. The publishing job requires all builds to succeed.
 
 No tag or release upload is performed by the build script itself.
 
@@ -140,17 +133,9 @@ publication. The unsigned release policy does not relax these checks or enable
 that path; any future enablement needs a separate reviewed trust design. It does
 not bypass OS security prompts. See [the current recovery implementation](update-recovery.md).
 
-## Publishing to PyPI (optional)
-
-PyPI publishing is off by default. Set repository variable `PUBLISH_TO_PYPI=true`
-and configure a PyPI Trusted Publisher for owner `polyackiy`, repository
-`camoufox-profile-manager`, workflow `release.yml`, environment `pypi`. Create
-that GitHub environment before enabling publishing. The release workflow uses
-OIDC rather than a PyPI API token. Desktop installation does not require PyPI.
-
 ## Current public tracking
 
-- [Latest stable release](https://github.com/polyackiy/camoufox-profile-manager/releases/latest)
+- [Latest stable release](https://github.com/tim-today/camoufox-profile-manager/releases/latest)
 - [Signing and notarization #61](https://github.com/polyackiy/camoufox-profile-manager/issues/61) — closed as not planned; releases remain unsigned
 - [Clean-system acceptance #62](https://github.com/polyackiy/camoufox-profile-manager/issues/62) — closed by maintainer acceptance; recorded coverage limits remain
 - [Verified automatic updates #63](https://github.com/polyackiy/camoufox-profile-manager/issues/63) (production trust and signed acceptance remain open)
@@ -160,6 +145,6 @@ for installation checks. The [automatic updater design](automatic-updates.md) re
 [update-recovery.md](update-recovery.md) distinguishes implemented recovery from
 the production trust and publisher checks that remain specific to automatic replacement.
 
-Prerelease tags are excluded from the optional PyPI publish job. The application's
+The application's
 stable update checker also intentionally excludes prereleases; preview testers
 download them explicitly from GitHub.
