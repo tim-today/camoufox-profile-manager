@@ -1,0 +1,58 @@
+name: Recover v0.7.3
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/recover-release.yml]
+
+jobs:
+  publish:
+    name: Verify and publish GitHub Release
+    if: github.repository == 'tim-today/camoufox-profile-manager'
+    env:
+      TAG: v0.7.3
+    permissions:
+      contents: write
+      actions: read
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: refs/tags/v0.7.3
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Confirm the original build commit
+        run: test "$(git rev-parse HEAD)" = e6bf78fe9a7fdff936c73f424098e5e394c44f57
+      - uses: actions/download-artifact@v8
+        with:
+          github-token: ${{ github.token }}
+          run-id: 50449019817
+          pattern: camoufox-pm-*
+          merge-multiple: true
+          path: dist
+      - name: Verify all seven packages and their checksums
+        working-directory: dist
+        run: |
+          set -euo pipefail
+          version=${TAG#v}
+          python_version=${version/-rc./rc}
+          packages=(
+            camoufox-pm-macos-{arm64,x86_64}.dmg
+            camoufox-pm-windows-x86_64-setup.exe
+            camoufox-pm-linux-x86_64.{deb,tar.gz}
+            "camoufox_profile_manager-$python_version-py3-none-any.whl"
+            "camoufox_profile_manager-$python_version.tar.gz"
+          )
+          for package in "${packages[@]}"; do
+            test -s "$package"
+            test "$(sha256sum "$package")" = "$(tr -d '\r' < "$package.sha256")"
+          done
+          test "$(find . -type f | wc -l)" -eq 14
+      - name: Publish the complete release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          flags=(--latest)
+          if [[ "$TAG" == *-rc.* ]]; then flags=(--prerelease --latest=false); fi
+          gh release create "$TAG" \
+            --verify-tag --title "Camoufox Profile Manager $TAG (tim-today fork)" \
+            --notes-from-tag "${flags[@]}" dist/*
